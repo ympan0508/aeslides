@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="AeSlides: Incentivizing Aesthetic Layout in LLM-Based Slide Generation via Verifiable Rewards">
+  <meta name="description" content="AeSlides aligns LLM-based slide generation with visual aesthetics using verifiable layout metrics and GRPO-based reinforcement learning.">
+  <meta name="keywords" content="AeSlides, slide generation, verifiable rewards, reinforcement learning, GRPO, GLM, aesthetic layout, LLM, VLM evaluation">
+  <meta name="author" content="Yiming Pan, Chengwei Hu, Xuancheng Huang, Can Huang, Mingming Zhao, Yuean Bi, Xiaohan Zhang, Aohan Zeng, Linmei Hu">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AeSlides Project Page">
+  <meta property="og:title" content="AeSlides: Incentivizing Aesthetic Layout in LLM-Based Slide Generation via Verifiable Rewards">
+  <meta property="og:description" content="A reinforcement learning framework with verifiable rewards for aesthetically coherent LLM-based slide generation.">
+  <meta property="og:url" content="https://ympan0508.github.io/aeslides/">
+  <meta property="og:image" content="https://ympan0508.github.io/aeslides/static/images/teaser.png">
+  <meta property="og:image:alt" content="AeSlides workflow teaser">
+  <meta property="article:published_time" content="2026-04-21T11:59:03.000Z">
+  <meta property="article:author" content="Yiming Pan">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="slide generation">
+  <meta property="article:tag" content="reinforcement learning">
+  <meta property="article:tag" content="verifiable rewards">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AeSlides">
+  <meta name="twitter:description" content="Verifiable aesthetic rewards for LLM-based slide generation.">
+  <meta name="twitter:image" content="https://ympan0508.github.io/aeslides/static/images/teaser.png">
+  <meta name="twitter:image:alt" content="AeSlides workflow teaser">
+
+  <meta name="citation_title" content="AeSlides: Incentivizing Aesthetic Layout in LLM-Based Slide Generation via Verifiable Rewards">
+  <meta name="citation_author" content="Pan, Yiming">
+  <meta name="citation_author" content="Hu, Chengwei">
+  <meta name="citation_author" content="Huang, Xuancheng">
+  <meta name="citation_author" content="Huang, Can">
+  <meta name="citation_author" content="Zhao, Mingming">
+  <meta name="citation_author" content="Bi, Yuean">
+  <meta name="citation_author" content="Zhang, Xiaohan">
+  <meta name="citation_author" content="Zeng, Aohan">
+  <meta name="citation_author" content="Hu, Linmei">
+  <meta name="citation_publication_date" content="2026/04/21">
+  <meta name="citation_arxiv_id" content="2604.22840">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2604.22840">
+
+  <meta name="theme-color" content="#1f4e5f">
+  <meta name="msapplication-TileColor" content="#1f4e5f">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>AeSlides | Verifiable Rewards for Aesthetic Slide Generation</title>
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="apple-touch-icon" href="static/images/favicon.svg">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/aeslides.css">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/tables.js"></script>
+  <script defer src="static/js/site.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "AeSlides: Incentivizing Aesthetic Layout in LLM-Based Slide Generation via Verifiable Rewards",
+    "description": "AeSlides is a reinforcement learning framework that uses verifiable aesthetic layout metrics as rewards for LLM-based slide generation.",
+    "author": [
+      {"@type": "Person", "name": "Yiming Pan", "affiliation": {"@type": "Organization", "name": "Beijing Institute of Technology"}},
+      {"@type": "Person", "name": "Chengwei Hu", "affiliation": {"@type": "Organization", "name": "Zhipu AI (Z.ai)"}},
+      {"@type": "Person", "name": "Xuancheng Huang", "affiliation": {"@type": "Organization", "name": "Zhipu AI (Z.ai)"}},
+      {"@type": "Person", "name": "Can Huang", "affiliation": {"@type": "Organization", "name": "Zhipu AI (Z.ai)"}},
+      {"@type": "Person", "name": "Mingming Zhao", "affiliation": {"@type": "Organization", "name": "Zhipu AI (Z.ai)"}},
+      {"@type": "Person", "name": "Yuean Bi", "affiliation": {"@type": "Organization", "name": "Zhipu AI (Z.ai)"}},
+      {"@type": "Person", "name": "Xiaohan Zhang", "affiliation": {"@type": "Organization", "name": "Zhipu AI (Z.ai)"}},
+      {"@type": "Person", "name": "Aohan Zeng", "affiliation": {"@type": "Organization", "name": "Zhipu AI (Z.ai)"}},
+      {"@type": "Person", "name": "Linmei Hu", "affiliation": {"@type": "Organization", "name": "Beijing Institute of Technology"}}
+    ],
+    "datePublished": "2026-04-21",
+    "publisher": {"@type": "Organization", "name": "arXiv"},
+    "url": "https://arxiv.org/abs/2604.22840",
+    "image": "https://ympan0508.github.io/aeslides/static/images/teaser.png",
+    "keywords": ["slide generation", "verifiable rewards", "reinforcement learning", "aesthetic layout", "large language models"],
+    "abstract": "Large language models have strong potential in slide generation, but text-centric generation conflicts with visually judged aesthetics. AeSlides introduces verifiable layout metrics and uses GRPO-based reinforcement learning to optimize slide generation models toward coherent layouts.",
+    "citation": "@article{pan2026aeslides,title={AeSlides: Incentivizing Aesthetic Layout in LLM-Based Slide Generation via Verifiable Rewards},author={Pan, Yiming and Hu, Chengwei and Huang, Xuancheng and Huang, Can and Zhao, Mingming and Bi, Yuean and Zhang, Xiaohan and Zeng, Aohan and Hu, Linmei},journal={arXiv preprint arXiv:2604.22840},year={2026}}",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <nav class="top-nav" aria-label="Page navigation">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#meta-eval">Meta Eval</a>
+    <a href="#cases">Cases</a>
+    <a href="#appendix">Appendix</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero publication-hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop has-text-centered">
+          <h1 class="title publication-title">AeSlides: Incentivizing Aesthetic Layout in LLM-Based Slide Generation via Verifiable Rewards</h1>
+          <div class="publication-authors">
+            <div class="author-line">
+              <span>Yiming Pan<sup>1,*</sup></span>
+              <span>Chengwei Hu<sup>2</sup></span>
+              <span>Xuancheng Huang<sup>2,&dagger;</sup></span>
+              <span>Can Huang<sup>2</sup></span>
+              <span>Mingming Zhao<sup>2</sup></span>
+            </div>
+            <div class="author-line">
+              <span>Yuean Bi<sup>2</sup></span>
+              <span>Xiaohan Zhang<sup>2</sup></span>
+              <span>Aohan Zeng<sup>2</sup></span>
+              <span>Linmei Hu<sup>1,&dagger;</sup></span>
+            </div>
+          </div>
+          <p class="affiliation-line"><sup>1</sup> Beijing Institute of Technology &nbsp;&nbsp; <sup>2</sup> Zhipu AI (Z.ai)</p>
+          <p class="note-line"><sup>*</sup> Work done during internship at Zhipu AI. &nbsp; <sup>&dagger;</sup> Corresponding authors.</p>
+
+          <div class="publication-links">
+            <a href="https://arxiv.org/pdf/2604.22840" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+            <a href="https://arxiv.org/abs/2604.22840" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="ai ai-arxiv"></i></span>
+              <span>arXiv</span>
+            </a>
+            <a href="https://github.com/ympan0508/aeslides" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span>Code</span>
+            </a>
+            <a href="https://huggingface.co/ympan/GLM-4.7-Flash-AeSlides" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-cube"></i></span>
+              <span>Model</span>
+            </a>
+            <a href="https://huggingface.co/datasets/ympan/aeslides-reward-bench" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-database"></i></span>
+              <span>Dataset</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visual-lead">
+      <div class="container is-max-widescreen">
+        <figure class="figure-panel">
+          <img src="static/images/teaser.png" alt="AeSlides workflow overview and aesthetic deficiency categories" loading="eager">
+          <figcaption>AeSlides targets aspect ratio, whitespace, collision, and visual imbalance for LLM-based slide generation through verifiable aesthetic rewards.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section abstract-section" id="abstract">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content">
+          <p>
+            Large language models (LLMs) have demonstrated strong potential in agentic tasks, particularly in slide generation. However, slide generation poses a fundamental challenge: the generation process is text-centric, whereas its quality is governed by visual aesthetics. This modality gap leads current models to frequently produce slides with aesthetically suboptimal layouts. Existing solutions typically rely either on heavy visual reflection, which incurs high inference cost yet yields limited gains; or on fine-tuning with large-scale datasets, which still provides weak and indirect aesthetic supervision. In contrast, the explicit use of aesthetic principles as supervision remains unexplored. In this work, we present <strong>AeSlides</strong>, a reinforcement learning framework with verifiable rewards for aesthetic layout supervision in slide generation. We introduce a suite of meticulously designed verifiable metrics to quantify slide layout quality, capturing key layout issues in an accurate, efficient, and low-cost manner. Leveraging these verifiable metrics, we develop a GRPO-based reinforcement learning method that directly optimizes slide generation models for aesthetically coherent layouts. With only 5K training prompts on GLM-4.7-Flash, AeSlides improves aspect ratio compliance from 36% to 85%, while reducing whitespace by 44%, element collisions by 43%, and visual imbalance by 28%. Human evaluation further shows a substantial improvement in overall quality, increasing scores from 3.31 to 3.56 (+7.6%), outperforming both model-based reward optimization and reflection-based agentic approaches, and even edging out Claude-Sonnet-4.5. These results demonstrate that such a verifiable aesthetic paradigm provides an efficient and scalable approach to aligning slide generation with human aesthetic preferences.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section metrics-band">
+      <div class="container is-max-widescreen">
+        <div class="metric-grid">
+          <div class="metric-tile">
+            <span class="metric-value">36% to 85%</span>
+            <span class="metric-label">Aspect ratio compliance</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-value">-44%</span>
+            <span class="metric-label">Excessive whitespace</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-value">-43%</span>
+            <span class="metric-label">Element collision</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-value">-28%</span>
+            <span class="metric-label">Visual imbalance</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-value">3.31 to 3.56</span>
+            <span class="metric-label">Human evaluation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3">Methodology</h2>
+        <div class="method-grid">
+          <article class="method-item">
+            <div class="method-icon"><i class="fas fa-arrows-alt-h"></i></div>
+            <h3>Modality Gap</h3>
+            <p>Slide generators emit textual markup, while users judge the rendered visual layout. AeSlides treats this mismatch as the core bottleneck.</p>
+          </article>
+          <article class="method-item">
+            <div class="method-icon"><i class="fas fa-window-restore"></i></div>
+            <h3>Render Infrastructure</h3>
+            <p>A rendering pipeline collects screenshots, DOM structure, bounding boxes, and page geometry before metric computation.</p>
+          </article>
+          <article class="method-item">
+            <div class="method-icon"><i class="fas fa-ruler-combined"></i></div>
+            <h3>Verifiable Metrics</h3>
+            <p>Four layout issues are measured directly: distorted aspect ratio, excessive whitespace, element collision, and visual imbalance.</p>
+          </article>
+          <article class="method-item">
+            <div class="method-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>RL Optimization</h3>
+            <p>GRPO training uses shaped multi-objective rewards, reward-decoupled normalization, and KL regularization for stable aesthetic alignment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3">Main Experimental Results</h2>
+        <p class="section-copy">
+          AeSlides improves all four verifiable layout metrics and obtains the strongest human evaluation score among reported variants.
+        </p>
+        <div class="table-legend" aria-label="Model group legend">
+          <span class="legend-item legend-proprietary">Proprietary models</span>
+          <span class="legend-item legend-base">Base model</span>
+          <span class="legend-item legend-agent">Agentic reflection</span>
+          <span class="legend-item legend-model-reward">RL with model-based reward</span>
+          <span class="legend-item legend-verifiable">RL with verifiable rewards (Ours)</span>
+        </div>
+        <div class="table-shell">
+          <table class="results-table sortable-table" id="leaderboard-table">
+            <thead>
+              <tr>
+                <th data-key="group">Group</th>
+                <th data-key="model">Model</th>
+                <th data-key="renderError" class="numeric">Render Error <span class="better">low</span></th>
+                <th data-key="ar1" class="numeric">A.R. 1% <span class="better">high</span></th>
+                <th data-key="ar5" class="numeric">A.R. 5% <span class="better">high</span></th>
+                <th data-key="ew" class="numeric">E.W. <span class="better">low</span></th>
+                <th data-key="ec" class="numeric">E.C. <span class="better">low</span></th>
+                <th data-key="vi" class="numeric">V.I. <span class="better">low</span></th>
+                <th data-key="gpt5mini" class="numeric">GPT-5-mini <span class="better">high</span></th>
+                <th data-key="gpt52" class="numeric">GPT-5.2 <span class="better">high</span></th>
+                <th data-key="human" class="numeric">Human <span class="better">high</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-note">A.R.: aspect ratio compliance; E.W.: excessive whitespace; E.C.: element collision; V.I.: visual imbalance.</p>
+      </div>
+    </section>
+
+    <section class="section meta-section" id="meta-eval">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3">Meta Evaluation</h2>
+        <p class="section-copy">
+          Our verifiable metrics are more accurate, cheaper, and faster than VLM-based issue detection on AeSlides-Reward-Bench.
+        </p>
+        <div class="table-shell">
+          <table class="results-table meta-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Metric Type</th>
+                <th colspan="3">Distorted Aspect Ratio</th>
+                <th colspan="3">Excessive Whitespace</th>
+                <th colspan="3">Element Collision</th>
+                <th colspan="3">Visual Imbalance</th>
+                <th rowspan="2">Latency <span class="better">low</span></th>
+                <th rowspan="2">Cost <span class="better">low</span></th>
+              </tr>
+              <tr>
+                <th>F1</th>
+                <th>F2</th>
+                <th>ROC-AUC</th>
+                <th>F1</th>
+                <th>F2</th>
+                <th>ROC-AUC</th>
+                <th>F1</th>
+                <th>F2</th>
+                <th>ROC-AUC</th>
+                <th>F1</th>
+                <th>F2</th>
+                <th>ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Coin-Flip Baseline</td>
+                <td>0.58</td><td>0.54</td><td>0.50</td>
+                <td>0.51</td><td>0.50</td><td>0.50</td>
+                <td>0.13</td><td>0.23</td><td>0.50</td>
+                <td>0.22</td><td>0.33</td><td>0.50</td>
+                <td>-</td><td>-</td>
+              </tr>
+              <tr>
+                <td>GPT-5.2</td>
+                <td>0.24</td><td>0.17</td><td>0.56</td>
+                <td>0.73</td><td>0.82</td><td>0.71</td>
+                <td>0.43</td><td>0.45</td><td>0.70</td>
+                <td>0.36</td><td>0.57</td><td>0.77</td>
+                <td>~8000ms</td><td>~$200</td>
+              </tr>
+              <tr>
+                <td>GPT-5-mini</td>
+                <td>0.54</td><td>0.43</td><td>0.68</td>
+                <td>0.41</td><td>0.31</td><td>0.61</td>
+                <td>0.19</td><td>0.13</td><td>0.55</td>
+                <td>0.47</td><td>0.56</td><td>0.75</td>
+                <td>~10000ms</td><td>~$30</td>
+              </tr>
+              <tr>
+                <td>GPT-5-nano</td>
+                <td>0.34</td><td>0.25</td><td>0.58</td>
+                <td>0.59</td><td>0.59</td><td>0.58</td>
+                <td>0.18</td><td>0.14</td><td>0.55</td>
+                <td>0.42</td><td>0.56</td><td>0.75</td>
+                <td>~12000ms</td><td>~$6</td>
+              </tr>
+              <tr class="highlight">
+                <td>Verifiable Metrics (Ours)</td>
+                <td>0.83</td><td>0.91</td><td>0.77</td>
+                <td>0.80</td><td>0.88</td><td>0.89</td>
+                <td>0.47</td><td>0.51</td><td>0.79</td>
+                <td>0.61</td><td>0.77</td><td>0.83</td>
+                <td>~4000ms</td><td>~$0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Cost is estimated per 50K samples. Latency includes about 3000ms rendering time.</p>
+      </div>
+    </section>
+
+    <section class="section case-section" id="cases">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3">Case Gallery</h2>
+        <p class="section-copy">
+          Representative page-level and deck-level generations from the released AeSlides examples.
+        </p>
+        <div class="gallery-block">
+          <div class="gallery-heading">
+            <h3>Page-Level Cases</h3>
+            <a href="https://github.com/ympan0508/aeslides/tree/main/examples/page" target="_blank" class="text-link">Browse all page examples</a>
+          </div>
+          <div class="page-gallery">
+            <figure><img src="static/images/examples/page/page00.jpeg" alt="AIOps platform slide example"></figure>
+            <figure><img src="static/images/examples/page/page05.jpeg" alt="Slide example 5"></figure>
+            <figure><img src="static/images/examples/page/page06.jpeg" alt="Slide example 6"></figure>
+            <figure><img src="static/images/examples/page/page12.jpeg" alt="Vegetable feature slide example"></figure>
+            <figure><img src="static/images/examples/page/page18.jpeg" alt="Slide example 18"></figure>
+            <figure><img src="static/images/examples/page/page24.jpeg" alt="German Linux use-case slide example"></figure>
+            <figure><img src="static/images/examples/page/page30.jpeg" alt="Slide example 30"></figure>
+            <figure><img src="static/images/examples/page/page36.jpeg" alt="Slide example 36"></figure>
+            <figure><img src="static/images/examples/page/page41.jpeg" alt="Chinese agriculture risk management slide example"></figure>
+            <figure><img src="static/images/examples/page/page47.jpeg" alt="Slide example 47"></figure>
+            <figure><img src="static/images/examples/page/page53.jpeg" alt="Turkish Industry 4.0 slide example"></figure>
+            <figure><img src="static/images/examples/page/page59.jpeg" alt="Slide example 59"></figure>
+            <figure><img src="static/images/examples/page/page66.jpeg" alt="Medicinal vegetables slide example"></figure>
+            <figure><img src="static/images/examples/page/page70.jpeg" alt="Slide example 70"></figure>
+            <figure><img src="static/images/examples/page/page73.jpeg" alt="Slide example 73"></figure>
+            <figure><img src="static/images/examples/page/page76.jpeg" alt="Slide example 76"></figure>
+          </div>
+        </div>
+        <div class="gallery-block deck-block">
+          <div class="gallery-heading">
+            <h3>Deck-Level Cases</h3>
+            <a href="https://github.com/ympan0508/aeslides/tree/main/examples/deck" target="_blank" class="text-link">Browse all deck examples</a>
+          </div>
+          <div class="deck-gallery">
+            <article class="deck-card">
+              <div class="deck-strip">
+                <img src="static/images/examples/deck/deck01/page_01.jpg" alt="Fuchun Mountains deck page 1">
+                <img src="static/images/examples/deck/deck01/page_04.jpg" alt="Fuchun Mountains deck page 4">
+                <img src="static/images/examples/deck/deck01/page_07.jpg" alt="Fuchun Mountains deck page 7">
+              </div>
+              <h4>Art Appreciation</h4>
+              <p>Chinese cultural and visual-art presentation with consistent ink-painting style.</p>
+            </article>
+            <article class="deck-card">
+              <div class="deck-strip">
+                <img src="static/images/examples/deck/deck02/page_01.jpg" alt="Platform introduction deck page 1">
+                <img src="static/images/examples/deck/deck02/page_06.jpg" alt="Platform introduction deck page 6">
+                <img src="static/images/examples/deck/deck02/page_09.jpg" alt="Platform introduction deck page 9">
+              </div>
+              <h4>Platform Introduction</h4>
+              <p>Product introduction deck with dashboards, diagrams, and system-overview slides.</p>
+            </article>
+            <article class="deck-card">
+              <div class="deck-strip">
+                <img src="static/images/examples/deck/deck04/page_01.jpg" alt="API documentation deck page 1">
+                <img src="static/images/examples/deck/deck04/page_05.jpg" alt="API documentation deck page 5">
+                <img src="static/images/examples/deck/deck04/page_09.jpg" alt="API documentation deck page 9">
+              </div>
+              <h4>API Documentation</h4>
+              <p>Developer-facing documentation slides with structured concepts and endpoint-style explanations.</p>
+            </article>
+            <article class="deck-card">
+              <div class="deck-strip">
+                <img src="static/images/examples/deck/deck07/page_01.jpg" alt="Lionel Messi deck page 1">
+                <img src="static/images/examples/deck/deck07/page_05.jpg" alt="Lionel Messi deck page 5">
+                <img src="static/images/examples/deck/deck07/page_10.jpg" alt="Lionel Messi deck page 10">
+              </div>
+              <h4>Sports Biography</h4>
+              <p>Spanish-language narrative deck balancing imagery, timeline structure, and statistics.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resource-section" id="resources">
+      <div class="container is-max-widescreen">
+        <details class="resource-drawer">
+          <summary>
+            <span>Resources</span>
+            <small>Click to expand</small>
+          </summary>
+          <div class="resource-content">
+            <div class="resource-grid">
+              <article class="resource-panel">
+                <span class="card-kicker">Model card</span>
+                <h3>GLM-4.7-Flash-AeSlides</h3>
+                <p>The released checkpoint fine-tunes GLM-4.7-Flash with verifiable aesthetic rewards for slide layout generation.</p>
+                <dl class="fact-list">
+                  <div><dt>Base</dt><dd>GLM-4.7-Flash (30B-A3B)</dd></div>
+                  <div><dt>Training</dt><dd>5K prompts with GRPO-style RL</dd></div>
+                  <div><dt>Result</dt><dd>76% / 85% aspect ratio compliance; 3.561 human score</dd></div>
+                </dl>
+                <a href="https://huggingface.co/ympan/GLM-4.7-Flash-AeSlides" target="_blank" class="text-link">Open model card</a>
+              </article>
+              <article class="resource-panel">
+                <span class="card-kicker">Dataset card</span>
+                <h3>AeSlides-Reward-Bench</h3>
+                <p>Meta-evaluation data for slide aesthetics, annotated to stress-test verifiable metrics and VLM-based detectors.</p>
+                <dl class="fact-list">
+                  <div><dt>Scope</dt><dd>4 issue dimensions and 21 subcategories</dd></div>
+                  <div><dt>Annotators</dt><dd>6 slide-design annotators</dd></div>
+                  <div><dt>Use</dt><dd>Metric reliability and reward-model comparison</dd></div>
+                </dl>
+                <a href="https://huggingface.co/datasets/ympan/aeslides-reward-bench" target="_blank" class="text-link">Open dataset card</a>
+              </article>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section appendix-section" id="appendix">
+      <div class="container is-max-widescreen">
+        <details class="appendix-drawer">
+          <summary>
+            <span>Appendix Insights and Diagnostics</span>
+            <small>Click to expand</small>
+          </summary>
+          <div class="appendix-content">
+            <div class="insight-grid">
+              <article class="insight-card">
+                <h3>Theoretical Justification for GDPO</h3>
+                <p>Standard GRPO normalizes the summed reward, which can let high-variance reward components dominate the advantage signal. AeSlides uses reward shaping and GDPO-style reward-decoupled normalization so aspect ratio, whitespace, collision, and visual imbalance each retain useful optimization signal.</p>
+              </article>
+              <article class="insight-card">
+                <h3>Why KL Regularization Matters</h3>
+                <p>Removing KL divergence can inflate verifiable rewards while collapsing policy entropy. The resulting policy tends toward overly conservative design patterns, which looks good under narrow metrics but weakens slide diversity and human preference.</p>
+              </article>
+            </div>
+
+            <div class="appendix-group">
+              <h3>Training Dynamics</h3>
+              <div class="appendix-grid four-up">
+                <figure><img src="static/images/appendix/reward_training_dynamics.png" alt="Total reward training dynamics" loading="lazy"><figcaption>Total reward improves steadily on rollout and evaluation sets.</figcaption></figure>
+                <figure><img src="static/images/appendix/kl_training_dynamics.png" alt="KL divergence training dynamics" loading="lazy"><figcaption>KL regularization keeps training anchored to useful generation behavior.</figcaption></figure>
+                <figure><img src="static/images/appendix/entropy_training_dynamics.png" alt="Entropy training dynamics" loading="lazy"><figcaption>Entropy analysis reveals collapse risk when KL is removed.</figcaption></figure>
+                <figure><img src="static/images/appendix/rollout_time_dynamics.png" alt="Rollout time dynamics" loading="lazy"><figcaption>Verifiable rewards reduce reward-computation overhead compared with VLM rewards.</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="appendix-group">
+              <h3>Human Evaluation and VLM Reliability</h3>
+              <div class="appendix-grid analysis-grid">
+                <figure><img src="static/images/appendix/gdpo_significance_forest.png" alt="Bootstrap confidence intervals for human evaluation differences" loading="lazy"><figcaption>AeSlides shows consistent human-score improvements over most baselines.</figcaption></figure>
+                <figure><img src="static/images/appendix/pairwise_win_rate_heatmaps.png" alt="Pairwise win-rate heatmaps" loading="lazy"><figcaption>Pairwise preferences support the aggregate human evaluation ranking.</figcaption></figure>
+                <figure><img src="static/images/appendix/bradley_terry_scores.png" alt="Bradley-Terry model scores" loading="lazy"><figcaption>Bradley-Terry scores provide another view of relative model quality.</figcaption></figure>
+                <figure><img src="static/images/appendix/auto_vs_human_bland_altman.png" alt="Bland-Altman analysis of automatic versus human scores" loading="lazy"><figcaption>Automatic VLM scores show limited agreement with human judgments.</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="appendix-group">
+              <h3>Dataset Diagnostics</h3>
+              <div class="appendix-grid compact-grid">
+                <figure><img src="static/images/appendix/filtered_pages_distribution_pie.png" alt="Filtered special page distribution" loading="lazy"><figcaption>Structurally simple pages are filtered before RL training.</figcaption></figure>
+                <figure><img src="static/images/appendix/language_distribution_pie.png" alt="Language distribution in AeSlides-7k" loading="lazy"><figcaption>AeSlides-7k covers multilingual slide generation settings.</figcaption></figure>
+                <figure><img src="static/images/appendix/page_index_distribution.png" alt="Page index distribution in AeSlides-7k" loading="lazy"><figcaption>Training samples cover varied positions within slide decks.</figcaption></figure>
+                <figure><img src="static/images/appendix/token_count_distribution.png" alt="Prefix token count distribution" loading="lazy"><figcaption>Long prefixes test context-conditioned slide generation.</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="appendix-group">
+              <h3>Qualitative Appendix Cases</h3>
+              <div class="appendix-grid">
+                <figure><img src="static/images/appendix/case-kl.png" alt="KL ablation qualitative case" loading="lazy"><figcaption>KL ablation illustrates reward inflation with conservative layout collapse.</figcaption></figure>
+                <figure><img src="static/images/appendix/failure-case.png" alt="Failure cases of AeSlides" loading="lazy"><figcaption>Failures observed suggest some aesthetic factors are not yet directly supervised.</figcaption></figure>
+                <figure><img src="static/images/appendix/case-e2e-1.png" alt="End-to-end generation case one" loading="lazy"><figcaption>End-to-end deck generation case study.</figcaption></figure>
+                <figure><img src="static/images/appendix/case-e2e-2.png" alt="End-to-end generation case two" loading="lazy"><figcaption>End-to-end multilingual and culture-specific generation case study.</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="bibtex">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title is-3">BibTeX</h2>
+          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+            <i class="fas fa-copy"></i>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@article{pan2026aeslides,
+  title={AeSlides: Incentivizing Aesthetic Layout in LLM-Based Slide Generation via Verifiable Rewards},
+  author={Pan, Yiming and Hu, Chengwei and Huang, Xuancheng and Huang, Can and Zhao, Mingming and Bi, Yuean and Zhang, Xiaohan and Zeng, Aohan and Hu, Linmei},
+  journal={arXiv preprint arXiv:2604.22840},
+  year={2026},
+  doi={10.48550/arXiv.2604.22840},
+  url={https://arxiv.org/abs/2604.22840}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
